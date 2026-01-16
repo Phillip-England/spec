@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spec - Submit Artifact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 min-h-screen text-gray-100">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Spec</h1>
+            <nav class="flex gap-4">
+                <a href="/" class="text-blue-400 hover:text-blue-300 font-medium">Home</a>
+                <a href="/pending" class="text-blue-400 hover:text-blue-300 font-medium">Pending</a>
+                <a href="/artifact" class="text-blue-400 hover:text-blue-300 font-medium">Artifacts</a>
+                <a href="/filter" class="text-blue-400 hover:text-blue-300 font-medium">Filters</a>
+            </nav>
+        </header>
+
+        <main>
+            <form method="POST" action="/form/artifact" class="space-y-4 mb-8">
+                <div>
+                    <label for="content" class="block text-lg font-medium text-gray-200 mb-2">
+                        Submit a new artifact
+                    </label>
+                    <textarea
+                        id="content"
+                        name="content"
+                        rows="20"
+                        class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y text-gray-100 placeholder-gray-500 font-mono"
+                        placeholder="Enter your artifact content here..."
+                        autofocus
+                    ></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button
+                        type="submit"
+                        class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-950 transition-colors"
+                    >
+                        Submit Artifact
+                    </button>
+                </div>
+            </form>
+
+            <div class="mb-6">
+                <h2 class="text-2xl font-semibold text-white">New Artifacts</h2>
+                <p class="text-gray-400 mt-1">These artifacts are awaiting filter selection and processing.</p>
+            </div>
+
+            {{if .Artifacts}}
+            <div class="space-y-6">
+                {{range .Artifacts}}
+                <div class="bg-gray-900 rounded-lg border border-gray-800 p-6">
+                    <form method="POST" action="/form/push">
+                        <input type="hidden" name="artifact" value="{{.Filename}}">
+
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-sm text-blue-400 font-medium">{{.Filename}}</span>
+                            <span class="text-sm text-gray-500">{{.CreatedAt.Format "2006-01-02 15:04:05"}}</span>
+                        </div>
+
+                        <div class="text-gray-300 whitespace-pre-wrap mb-4 p-3 bg-gray-950 rounded font-mono text-sm border border-gray-800">{{.Content}}</div>
+
+                        {{if $.Filters}}
+                        <div class="mb-4">
+                            <p class="text-sm font-medium text-gray-300 mb-2">Select filters to apply:</p>
+                            <div class="space-y-2">
+                                {{range $.Filters}}
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="filters" value="{{.Path}}" class="rounded border-gray-600 bg-gray-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-gray-900">
+                                    <span class="ml-2 text-sm text-gray-300">{{.Name}}</span>
+                                </label>
+                                {{end}}
+                            </div>
+                        </div>
+                        {{else}}
+                        <p class="text-sm text-gray-500 mb-4">No filters available. <a href="/filter" class="text-blue-400 hover:text-blue-300">Create one</a>.</p>
+                        {{end}}
+
+                        <div class="flex gap-2 items-center">
+                            <button type="submit" class="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded hover:bg-green-500 transition-colors">
+                                Push to Pending
+                            </button>
+                            <form method="POST" action="/form/delete/{{.Filename}}" class="inline" onsubmit="return confirm('Are you sure you want to delete this artifact?');">
+                                <button type="submit" class="px-4 py-2 bg-red-900/50 text-red-400 text-sm font-medium rounded hover:bg-red-900 transition-colors">Delete</button>
+                            </form>
+                        </div>
+                    </form>
+                </div>
+                {{end}}
+            </div>
+            {{else}}
+            <div class="bg-gray-900 rounded-lg border border-gray-800 p-8 text-center">
+                <p class="text-gray-500">No new artifacts yet. Submit your first artifact using the form above.</p>
+            </div>
+            {{end}}
+        </main>
+    </div>
+</body>
+</html>

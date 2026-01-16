@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spec - Artifacts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 min-h-screen text-gray-100">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Spec</h1>
+            <nav class="flex gap-4">
+                <a href="/" class="text-blue-400 hover:text-blue-300 font-medium">Home</a>
+                <a href="/pending" class="text-blue-400 hover:text-blue-300 font-medium">Pending</a>
+                <a href="/artifact" class="text-blue-400 hover:text-blue-300 font-medium">Artifacts</a>
+                <a href="/filter" class="text-blue-400 hover:text-blue-300 font-medium">Filters</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="mb-6">
+                <h2 class="text-2xl font-semibold text-white">Artifacts</h2>
+                <p class="text-gray-400 mt-1">Processed artifacts organized by category.</p>
+            </div>
+
+            {{if .Categories}}
+            <div class="space-y-8">
+                {{range .Categories}}
+                <div class="bg-gray-900 rounded-lg border border-gray-800 p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4 pb-2 border-b border-gray-800">{{.Name}}</h3>
+                    <div class="space-y-4">
+                        {{range .Artifacts}}
+                        <a href="/artifact/view?path={{.Path}}" class="block p-4 bg-gray-950 rounded-lg border border-gray-800 hover:border-gray-700 transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-sm text-blue-400 font-medium">{{.Filename}}</span>
+                                <span class="text-sm text-gray-500">{{.CreatedAt.Format "2006-01-02 15:04:05"}}</span>
+                            </div>
+                            {{if .Description}}
+                            <p class="text-gray-300 text-sm">{{.Description}}</p>
+                            {{else}}
+                            <p class="text-gray-500 text-sm italic">No description available</p>
+                            {{end}}
+                        </a>
+                        {{end}}
+                    </div>
+                </div>
+                {{end}}
+            </div>
+            {{else}}
+            <div class="bg-gray-900 rounded-lg border border-gray-800 p-8 text-center">
+                <p class="text-gray-500">No artifacts yet. Artifacts will appear here after they are processed through the pending queue.</p>
+            </div>
+            {{end}}
+        </main>
+    </div>
+</body>
+</html>
