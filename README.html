@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spec - Go-based CLI Tool for Filesystem Monitoring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .code-block { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .code-container { background: #1e1e1e; }
+        .terminal { background: #000; }
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .section-divider { background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%); height: 1px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-terminal text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold">Spec</h1>
+                        <p class="text-purple-100">Go-based CLI Filesystem Monitoring System</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="bg-green-400 text-green-900 px-3 py-1 rounded-full text-sm font-semibold">
+                        <i class="fas fa-check-circle mr-1"></i> Active
+                    </span>
+                    <span class="bg-blue-400 text-blue-900 px-3 py-1 rounded-full text-sm font-semibold">
+                        v1.0.0
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Overview Section -->
+        <section class="mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-info-circle text-purple-600 mr-3"></i>
+                    Overview
+                </h2>
+                <p class="text-gray-600 leading-relaxed text-lg">
+                    Spec is a Go-based CLI tool that creates a filesystem monitoring system for processing user input through staged files and triggering opencode actions. It provides a file-based interface for sophisticated AI-powered workflows.
+                </p>
+            </div>
+        </section>
+
+        <!-- Key Features Grid -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-star text-purple-600 mr-3"></i>
+                Key Features
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Core Architecture Card -->
+                <div class="feature-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-microchip text-purple-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">Core Architecture</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Filesystem Watching with <code class="bg-gray-100 px-1">fsnotify</code></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Event-Driven Processing with debouncing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Concurrent Safety with Mutex synchronization</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Sequential Processing (0.md, 1.md, etc.)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Directory Structure Card -->
+                <div class="feature-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-folder-tree text-blue-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">Directory Structure</h3>
+                    </div>
+                    <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                        <div>spec/</div>
+                        <div>├── INPUT.md</div>
+                        <div>├── ACTION.md</div>
+                        <div>├── stage/</div>
+                        <div>└── sorted/</div>
+                    </div>
+                </div>
+
+                <!-- Processing Modes Card -->
+                <div class="feature-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-cogs text-green-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">Processing Modes</h3>
+                    </div>
+                    <ul class="space-y-1 text-sm text-gray-600">
+                        <li><span class="font-mono bg-gray-100 px-1">$prompt</span> - Execute commands</li>
+                        <li><span class="font-mono bg-gray-100 px-1">$spellcheck</span> - Validate spelling</li>
+                        <li><span class="font-mono bg-gray-100 px-1">$sort</span> - Reorganize structure</li>
+                        <li><span class="font-mono bg-gray-100 px-1">$align</span> - Add YAML frontmatter</li>
+                        <li><span class="font-mono bg-gray-100 px-1">$implement</span> - Implement specs</li>
+                        <li><span class="font-mono bg-gray-100 px-1">$backwash</span> - Update specs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider my-12"></div>
+
+        <!-- Installation & Setup -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-download text-purple-600 mr-3"></i>
+                Installation & Setup
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Prerequisites -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-list-check text-purple-600 mr-2"></i>
+                        Prerequisites
+                    </h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fab fa-golang text-blue-500 mr-2"></i>
+                            Go 1.25.3 or later
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-terminal text-green-500 mr-2"></i>
+                            opencode CLI tool (PATH)
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-git-alt text-orange-500 mr-2"></i>
+                            Git for version control
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Installation Commands -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-code text-purple-600 mr-2"></i>
+                        Installation Commands
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="code-container rounded-lg p-4">
+                            <code class="text-green-400 font-mono text-sm">
+                                # Clone and build<br>
+                                git clone &lt;repository-url&gt;<br>
+                                cd spec<br>
+                                go build -o spec main.go
+                            </code>
+                        </div>
+                        <div class="code-container rounded-lg p-4">
+                            <code class="text-green-400 font-mono text-sm">
+                                # Or install globally<br>
+                                go install
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-play text-purple-600 mr-3"></i>
+                Usage
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Initialize the Environment</h3>
+                        <div class="terminal rounded-lg p-4">
+                            <code class="text-green-400 font-mono text-sm">
+                                # Initialize the spec environment<br>
+                                ./spec init<br><br>
+                                # Force reinitialization (overwrites existing)<br>
+                                ./spec init --force
+                            </code>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Start the Watcher</h3>
+                        <div class="terminal rounded-lg p-4">
+                            <code class="text-green-400 font-mono text-sm">
+                                # Start monitoring<br>
+                                ./spec
+                            </code>
+                        </div>
+                        <p class="text-gray-600 mt-2 text-sm">
+                            The tool monitors <code class="bg-gray-100 px-1">./spec/INPUT.md</code> and <code class="bg-gray-100 px-1">./spec/stage/</code> 
+                            and automatically triggers opencode when changes are detected.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dependencies -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-cube text-purple-600 mr-3"></i>
+                Dependencies
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Go Dependencies -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fab fa-golang text-blue-500 mr-2"></i>
+                        Go Dependencies
+                    </h3>
+                    <div class="space-y-2">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <code class="text-sm font-mono">github.com/fsnotify/fsnotify v1.9.0</code>
+                            <p class="text-gray-600 text-sm mt-1">Filesystem monitoring</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <code class="text-sm font-mono">golang.org/x/sys v0.13.0</code>
+                            <p class="text-gray-600 text-sm mt-1">System operations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Dependencies -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-plug text-green-500 mr-2"></i>
+                        External Dependencies
+                    </h3>
+                    <div class="bg-gradient-to-r from-green-50 to-blue-50 p-4 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-robot text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">opencode CLI</h4>
+                                <p class="text-gray-600 text-sm">Core AI execution engine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Structure -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-folder-open text-purple-600 mr-3"></i>
+                Project Structure
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="code-container rounded-lg p-4 font-mono text-sm text-green-400">
+                    <div>spec/</div>
+                    <div>├── main.go                 # Main application entry point</div>
+                    <div>├── go.mod                  # Go module definition</div>
+                    <div>├── go.sum                  # Dependency checksums</div>
+                    <div>├── Makefile               # Build automation</div>
+                    <div>├── spec/                  # Working directory (created by init)</div>
+                    <div>│   ├── INPUT.md           # User input file</div>
+                    <div>│   ├── ACTION.md          # Processing instructions</div>
+                    <div>│   ├── stage/             # Staging area</div>
+                    <div>│   └── sorted/            # Specification repository</div>
+                    <div>└── README.html            # This documentation</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-lightbulb text-purple-600 mr-3"></i>
+                Use Cases
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-4 rounded-lg border border-purple-200">
+                    <i class="fas fa-file-contract text-purple-600 text-2xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">Specification Management</h4>
+                    <p class="text-gray-600 text-sm">Create and organize software specifications with AI assistance</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-green-50 p-4 rounded-lg border border-blue-200">
+                    <i class="fas fa-book text-blue-600 text-2xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">Automated Documentation</h4>
+                    <p class="text-gray-600 text-sm">Generate and maintain technical documentation</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-yellow-50 p-4 rounded-lg border border-green-200">
+                    <i class="fas fa-code text-green-600 text-2xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">Code Implementation</h4>
+                    <p class="text-gray-600 text-sm">Use AI to implement features based on specifications</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 p-4 rounded-lg border border-yellow-200">
+                    <i class="fas fa-folder-plus text-yellow-600 text-2xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">File Organization</h4>
+                    <p class="text-gray-600 text-sm">Automatically organize and categorize files by content</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 p-4 rounded-lg border border-orange-200">
+                    <i class="fas fa-tasks text-orange-600 text-2xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">Workflow Automation</h4>
+                    <p class="text-gray-600 text-sm">Create custom workflows through file-based triggers</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-red-50 to-purple-50 p-4 rounded-lg border border-red-200">
+                    <i class="fas fa-cog text-red-600 text-2xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">Configuration Management</h4>
+                    <p class="text-gray-600 text-sm">Manage complex project configurations declaratively</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-sliders-h text-purple-600 mr-3"></i>
+                Configuration
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <p class="text-gray-600 mb-4">
+                    The system is configured through the <code class="bg-gray-100 px-1">ACTION.md</code> file, which contains:
+                </p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 mb-2">Processing Instructions</h4>
+                        <p class="text-purple-600 text-sm">Commands for different file types and special flags</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-800 mb-2">Special Commands</h4>
+                        <p class="text-blue-600 text-sm">Processing modes with <code class="bg-blue-100 px-1">$</code> prefixes</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-800 mb-2">Default Behavior</h4>
+                        <p class="text-green-600 text-sm">Standard file processing and organization rules</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-yellow-800 mb-2">Organization Rules</h4>
+                        <p class="text-yellow-600 text-sm">Directory structure and file naming conventions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl shadow-lg p-8 text-white">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-rocket mr-3"></i>
+                    Summary
+                </h2>
+                <p class="text-purple-100 leading-relaxed">
+                    Spec bridges file-based workflows and AI-powered automation, making it particularly useful for managing complex software projects with extensive documentation and specification requirements. With its robust architecture and flexible processing modes, it provides a powerful foundation for AI-assisted development workflows.
+                </p>
+                <div class="mt-6 flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-check mr-1"></i> Production Ready
+                        </span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-shield-alt mr-1"></i> Thread Safe
+                        </span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-bolt mr-1"></i> High Performance
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-purple-200 text-sm">Built with</p>
+                        <p class="font-semibold">Go + Tailwind CSS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-terminal text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Spec CLI Tool</p>
+                        <p class="text-gray-400 text-sm">Filesystem Monitoring & AI Integration</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-gray-400 text-sm">Created with Go</p>
+                    <p class="text-gray-500 text-xs">Documentation powered by Tailwind CSS</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
